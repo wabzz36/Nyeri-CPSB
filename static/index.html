@@ -10,7 +10,7 @@
     <style>
         /* ===== CSS VARIABLES ===== */
         :root {
-            --primary: #0f0257;
+            --primary: #003366;
             --primary-light: #3B82F6;
             --primary-dark: #172554;
             --secondary: #15803D;
@@ -19,8 +19,8 @@
             --danger: #fd0000;
             --success: #16A34A;
             --info: #0284C7;
-            --white: #FFFFFF;
-            --gray-50: #F8FAFC;
+            --white: #fef9f9;
+            --gray-50: #fefffe8c;
             --gray-100: #F1F5F9;
             --gray-200: #E2E8F0;
             --gray-300: #CBD5E1;
@@ -38,7 +38,7 @@
             --radius: 12px;
             --radius-sm: 8px;
             --transition: all .3s ease;
-            --sidebar-width: 260px;
+            --sidebar-width: 250px;
         }
 
         *,
@@ -1412,6 +1412,10 @@
             border: 1px solid var(--gray-200);
             text-align: center;
         }
+        .audit-stat-card.audit-stat-action { cursor: pointer; }
+        .audit-stat-card.audit-stat-action:hover,
+        .audit-stat-card.audit-stat-action.active { border-color: var(--primary); background: #eff6ff; }
+        .audit-stat-card.audit-stat-action:focus-visible { outline: 3px solid rgba(37, 99, 235, .35); outline-offset: 3px; }
         .audit-stat-card .number {
             font-size: 1.8rem;
             font-weight: 700;
@@ -2376,10 +2380,10 @@
             <section class="page-section" id="page-audit">
                 <h2 style="font-size:1.2rem;font-weight:600;margin-bottom:16px;">Audit &amp; Activity Logs</h2>
                 <div class="audit-stats" id="auditStats">
-                    <div class="audit-stat-card"><div class="number" id="auditTotal">0</div><div class="label">Total Activities</div></div>
-                    <div class="audit-stat-card"><div class="number" id="auditFiles">0</div><div class="label">File Actions</div></div>
-                    <div class="audit-stat-card"><div class="number" id="auditLetters">0</div><div class="label">Letter Actions</div></div>
-                    <div class="audit-stat-card"><div class="number" id="auditUsers">0</div><div class="label">Active Users</div></div>
+                    <div class="audit-stat-card audit-stat-action" role="button" tabindex="0" data-audit-type="" onclick="setAuditQuickFilter('')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setAuditQuickFilter('')}"><div class="number" id="auditTotal">0</div><div class="label">Total Activities</div></div>
+                    <div class="audit-stat-card audit-stat-action" role="button" tabindex="0" data-audit-type="file" onclick="setAuditQuickFilter('file')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setAuditQuickFilter('file')}"><div class="number" id="auditFiles">0</div><div class="label">File Actions</div></div>
+                    <div class="audit-stat-card audit-stat-action" role="button" tabindex="0" data-audit-type="letter" onclick="setAuditQuickFilter('letter')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setAuditQuickFilter('letter')}"><div class="number" id="auditLetters">0</div><div class="label">Letter Actions</div></div>
+                    <div class="audit-stat-card audit-stat-action" role="button" tabindex="0" data-audit-type="user" onclick="setAuditQuickFilter('user')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setAuditQuickFilter('user')}"><div class="number" id="auditUsers">0</div><div class="label">User Actions</div></div>
                 </div>
                 <div class="card">
                     <div class="flex justify-between items-center flex-wrap gap-4 mb-4">
@@ -2848,11 +2852,11 @@
                     document.getElementById('letterRef').value = `00${num}`;
                 }
                 const el = document.getElementById('letterDate');
-                if (!el.value) el.value = new Date().toISOString().split('T')[0];
+                if (!el.value) el.value = toNairobiDateValue();
             }
             if (id === 'minutesModal') {
                 const el = document.getElementById('minutesDate');
-                if (!el.value) el.value = new Date().toISOString().split('T')[0];
+                if (!el.value) el.value = toNairobiDateValue();
             }
         }
 
