@@ -10,13 +10,13 @@
     <style>
         /* ===== CSS VARIABLES ===== */
         :root {
-            --primary: #1E3A8A;
+            --primary: #0f0257;
             --primary-light: #3B82F6;
             --primary-dark: #172554;
             --secondary: #15803D;
             --secondary-light: #22C55E;
             --accent: #F59E0B;
-            --danger: #DC2626;
+            --danger: #fd0000;
             --success: #16A34A;
             --info: #0284C7;
             --white: #FFFFFF;
@@ -53,7 +53,7 @@
         }
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: white;
+            background: rgb(255, 253, 253);
             color: var(--gray-800);
             line-height: 1.6;
             min-height: 100vh;
@@ -1421,6 +1421,13 @@
             font-size: 0.8rem;
             color: var(--gray-500);
         }
+        .stat-card.stat-card-action {
+            cursor: pointer;
+        }
+        .stat-card.stat-card-action:focus-visible {
+            outline: 3px solid rgba(37, 99, 235, .35);
+            outline-offset: 3px;
+        }
 
         .audit-filters {
             display: flex;
@@ -2109,13 +2116,8 @@
         <nav class="landing-nav">
             <div class="container">
                 <div class="nav-brand">
-                    <div class="logo-icon"><i class="fas fa-landmark"></i></div>
-                    <span>CPSB-RMS</span>
-                </div>
-                <div class="nav-actions">
-                    <button class="btn btn-primary btn-sm" onclick="showLogin()"><i class="fas fa-sign-in-alt"></i> Login</button>
-                    <button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
-                </div>
+                   
+                
             </div>
         </nav>
         <section class="hero-section">
@@ -2176,7 +2178,22 @@
             </div>
             <nav class="sidebar-nav" id="sidebarNav"></nav>
             <div class="sidebar-footer">
-                <button onclick="handleLogout()" style="color:rgba(255,255,255,0.5);background:none;border:none;font-size:0.85rem;display:flex;align-items:center;gap:8px;width:100%;padding:8px 0;">
+                 <button onclick="handleLogout()" style="width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);">
                     <i class="fas fa-sign-out-alt"></i> Logout
                 </button>
             </div>
@@ -2208,12 +2225,12 @@
                     <button class="action-btn" onclick="openModal('minutesModal')"><i class="fas fa-upload"></i>Upload Board Minutes</button>
                 </div>
                 <div class="stats-grid-dash" id="dashStats">
-                    <div class="stat-card"><span class="stat-icon"><i class="fas fa-folder"></i></span><div class="stat-label">Total Files</div><div class="stat-value" id="statFiles">0</div><span class="stat-change positive"><i class="fas fa-arrow-up"></i> 12%</span></div>
-                    <div class="stat-card"><span class="stat-icon"><i class="fas fa-truck"></i></span><div class="stat-label">Files In Transit</div><div class="stat-value" id="statTransit">0</div><span class="stat-change negative">5 pending</span></div>
-                    <div class="stat-card"><span class="stat-icon"><i class="fas fa-inbox"></i></span><div class="stat-label">Incoming Today</div><div class="stat-value" id="statIncoming">0</div><span class="stat-change positive"><i class="fas fa-arrow-up"></i> +3 from yesterday</span></div>
-                    <div class="stat-card"><span class="stat-icon"><i class="fas fa-paper-plane"></i></span><div class="stat-label">Outgoing Letters</div><div class="stat-value" id="statOutgoing">0</div><span class="stat-change positive">This month</span></div>
-                    <div class="stat-card"><span class="stat-icon"><i class="fas fa-users"></i></span><div class="stat-label">Active Recruitments</div><div class="stat-value" id="statRecruitments">0</div><span class="stat-change positive">In progress</span></div>
-                    <div class="stat-card"><span class="stat-icon"><i class="fas fa-gavel"></i></span><div class="stat-label">Disciplinary Cases</div><div class="stat-value" id="statDisciplinary">0</div><span class="stat-change negative">Under review</span></div>
+                    <div class="stat-card stat-card-action" role="button" tabindex="0" onclick="showDashboardOverview('files')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDashboardOverview('files')}"><span class="stat-icon"><i class="fas fa-folder"></i></span><div class="stat-label">Total Files</div><div class="stat-value" id="statFiles">0</div><span class="stat-change" id="statFilesNote">All registered files</span></div>
+                    <div class="stat-card stat-card-action" role="button" tabindex="0" onclick="showDashboardOverview('transit')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDashboardOverview('transit')}"><span class="stat-icon"><i class="fas fa-truck"></i></span><div class="stat-label">Files In Transit</div><div class="stat-value" id="statTransit">0</div><span class="stat-change" id="statTransitNote">No files in transit</span></div>
+                    <div class="stat-card stat-card-action" role="button" tabindex="0" onclick="showDashboardOverview('incoming')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDashboardOverview('incoming')}"><span class="stat-icon"><i class="fas fa-inbox"></i></span><div class="stat-label">Incoming Today</div><div class="stat-value" id="statIncoming">0</div><span class="stat-change" id="statIncomingNote">Received today</span></div>
+                    <div class="stat-card stat-card-action" role="button" tabindex="0" onclick="showDashboardOverview('outgoing')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDashboardOverview('outgoing')}"><span class="stat-icon"><i class="fas fa-paper-plane"></i></span><div class="stat-label">Outgoing Letters</div><div class="stat-value" id="statOutgoing">0</div><span class="stat-change" id="statOutgoingNote">All registered outgoing letters</span></div>
+                    <div class="stat-card stat-card-action" role="button" tabindex="0" onclick="showDashboardOverview('recruitments')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDashboardOverview('recruitments')}"><span class="stat-icon"><i class="fas fa-users"></i></span><div class="stat-label">Active Recruitments</div><div class="stat-value" id="statRecruitments">0</div><span class="stat-change" id="statRecruitmentsNote">Open recruitment records</span></div>
+                    <div class="stat-card stat-card-action" role="button" tabindex="0" onclick="showDashboardOverview('disciplinary')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDashboardOverview('disciplinary')}"><span class="stat-icon"><i class="fas fa-gavel"></i></span><div class="stat-label">Disciplinary Cases</div><div class="stat-value" id="statDisciplinary">0</div><span class="stat-change" id="statDisciplinaryNote">Open disciplinary cases</span></div>
                 </div>
                 <div class="dash-grid">
                     <div class="card"><div class="card-header"><span class="card-title">Recent Letters</span><span class="card-subtitle">Latest incoming and outgoing correspondence <a href="#" onclick="navigateTo('correspondence')" style="color:var(--primary);font-weight:500;margin-left:8px;">View all</a></span></div>
@@ -2518,7 +2535,7 @@
     <div class="modal-overlay" id="fileModal">
         <div class="modal">
             <div class="modal-header"><h2><i class="fas fa-folder-plus" style="color:var(--primary);margin-right:8px;"></i> Create New File</h2><button class="modal-close" onclick="closeModal('fileModal')">&times;</button></div>
-            <form id="fileForm" onsubmit="handleFileSubmit(event)" enctype="multipart/form-data">
+            <form id="fileForm" enctype="multipart/form-data">
                 <div class="form-row">
                     <div class="form-group"><label>File Number</label><input type="text" id="fileNumber" placeholder="Auto-generated" style="background:var(--gray-100);" /></div>
                     <div class="form-group"><label>Subject *</label><input type="text" id="fileTitle" placeholder="Enter file subject" required /></div>
@@ -2542,7 +2559,7 @@
     <div class="modal-overlay" id="letterModal">
         <div class="modal">
             <div class="modal-header"><h2><i class="fas fa-envelope" style="color:var(--secondary);margin-right:8px;"></i> Register Letter</h2><button class="modal-close" onclick="closeModal('letterModal')">&times;</button></div>
-            <form id="letterForm" onsubmit="handleLetterSubmit(event)" enctype="multipart/form-data">
+            <form id="letterForm" enctype="multipart/form-data">
                 <div class="form-row">
                     <div class="form-group"><label>Type *</label><select id="letterType" required><option value="Incoming">Incoming</option><option value="Outgoing">Outgoing</option></select></div>
                     <div class="form-group"><label>Reference #</label><input type="text" id="letterRef" placeholder="Auto-generated" style="background:var(--gray-100);" /></div>
@@ -2563,7 +2580,7 @@
     <div class="modal-overlay" id="movementModal">
         <div class="modal">
             <div class="modal-header"><h2><i class="fas fa-exchange-alt" style="color:var(--primary);margin-right:8px;"></i> New File Transfer</h2><button class="modal-close" onclick="closeModal('movementModal')">&times;</button></div>
-            <form id="movementForm" onsubmit="handleMovementSubmit(event)" enctype="multipart/form-data">
+            <form id="movementForm" enctype="multipart/form-data">
                 <div class="form-row">
                     <div class="form-group"><label>File # *</label><input type="text" id="movementFile" placeholder="e.g. NCG/FIN/2024/F001" required /></div>
                     <div class="form-group"><label>Status</label><select id="movementStatus"><option>In Transit</option><option>Received</option><option>Returned</option></select></div>
@@ -2583,7 +2600,7 @@
     <div class="modal-overlay" id="minutesModal">
         <div class="modal">
             <div class="modal-header"><h2><i class="fas fa-clipboard-list" style="color:var(--secondary);margin-right:8px;"></i> Upload Board Minutes</h2><button class="modal-close" onclick="closeModal('minutesModal')">&times;</button></div>
-            <form id="minutesForm" onsubmit="handleMinutesSubmit(event)" enctype="multipart/form-data">
+            <form id="minutesForm" enctype="multipart/form-data">
                 <div class="form-group"><label>Title *</label><input type="text" id="minutesTitle" placeholder="Meeting title" required /></div>
                 <div class="form-row">
                     <div class="form-group"><label>Meeting Date *</label><input type="date" id="minutesDate" required /></div>
@@ -2600,7 +2617,7 @@
     <div class="modal-overlay" id="documentModal">
         <div class="modal">
             <div class="modal-header"><h2><i class="fas fa-file-upload" style="color:var(--primary);margin-right:8px;"></i> Upload Document</h2><button class="modal-close" onclick="closeModal('documentModal')">&times;</button></div>
-            <form id="documentForm" onsubmit="handleDocumentSubmit(event)" enctype="multipart/form-data">
+            <form id="documentForm" enctype="multipart/form-data">
                 <div class="form-group"><label>Document Name *</label><input type="text" id="docName" placeholder="Document name" required /></div>
                 <div class="form-row">
                     <div class="form-group"><label>Type *</label><select id="docType" required><option value="PDF">PDF</option><option value="Word">Word</option><option value="Image">Image</option><option value="Excel">Excel</option></select></div>
@@ -2635,7 +2652,7 @@
     <div class="modal-overlay" id="recruitmentModal">
         <div class="modal">
             <div class="modal-header"><h2><i class="fas fa-briefcase" style="color:var(--primary);margin-right:8px;"></i> Create Recruitment</h2><button class="modal-close" onclick="closeModal('recruitmentModal')">&times;</button></div>
-            <form id="recruitmentForm" onsubmit="handleRecruitmentSubmit(event)" enctype="multipart/form-data">
+            <form id="recruitmentForm" enctype="multipart/form-data">
                 <div class="form-group"><label>Position Title *</label><input type="text" id="recruitmentTitle" placeholder="e.g. Senior Finance Officer" required /></div>
                 <div class="form-row">
                     <div class="form-group"><label>Department *</label><select id="recruitmentDepartment" required><option value="">Select...</option><option>Finance &amp; Economic Planning</option><option>Health Services</option><option>Education &amp; ICT</option></select></div>
@@ -2652,7 +2669,7 @@
     <div class="modal-overlay" id="disciplinaryModal">
         <div class="modal">
             <div class="modal-header"><h2><i class="fas fa-gavel" style="color:var(--primary);margin-right:8px;"></i> Create Disciplinary Case</h2><button class="modal-close" onclick="closeModal('disciplinaryModal')">&times;</button></div>
-            <form id="disciplinaryForm" onsubmit="handleDisciplinarySubmit(event)" enctype="multipart/form-data">
+            <form id="disciplinaryForm" enctype="multipart/form-data">
                 <div class="form-group"><label>Officer Name *</label><input type="text" id="discOfficer" placeholder="Full name" required /></div>
                 <div class="form-group"><label>Allegation *</label><input type="text" id="discAllegation" placeholder="Brief description" required /></div>
                 <div class="form-row">
@@ -2979,11 +2996,13 @@
         // ===== DASHBOARD =====
         function renderDashboard() {
             const files = DataStore.files.length;
-            const transit = DataStore.files.filter(f => f.status === 'in transit').length;
-            const incoming = DataStore.correspondence.filter(c => c.type === 'Incoming').length;
-            const outgoing = DataStore.correspondence.filter(c => c.type === 'Outgoing').length;
-            const recruits = DataStore.recruitments.filter(r => r.status !== 'Closed').length;
-            const disc = DataStore.disciplinary.filter(d => d.status !== 'Decided').length;
+            const normalized = value => String(value || '').trim().toLowerCase();
+            const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Nairobi' });
+            const transit = DataStore.files.filter(f => normalized(f.status) === 'in transit').length;
+            const incoming = DataStore.correspondence.filter(c => normalized(c.type) === 'incoming' && String(c.date || c.created_at || '').slice(0, 10) === today).length;
+            const outgoing = DataStore.correspondence.filter(c => normalized(c.type) === 'outgoing').length;
+            const recruits = DataStore.recruitments.filter(r => !['closed', 'completed'].includes(normalized(r.status))).length;
+            const disc = DataStore.disciplinary.filter(d => !['decided', 'closed', 'completed'].includes(normalized(d.status))).length;
 
             document.getElementById('statFiles').textContent = files;
             document.getElementById('statTransit').textContent = transit;
@@ -2991,6 +3010,12 @@
             document.getElementById('statOutgoing').textContent = outgoing;
             document.getElementById('statRecruitments').textContent = recruits;
             document.getElementById('statDisciplinary').textContent = disc;
+            document.getElementById('statFilesNote').textContent = `${files} registered file${files === 1 ? '' : 's'}`;
+            document.getElementById('statTransitNote').textContent = transit ? `${transit} currently in transit` : 'No files in transit';
+            document.getElementById('statIncomingNote').textContent = incoming ? `${incoming} received today` : 'No incoming letters today';
+            document.getElementById('statOutgoingNote').textContent = `${outgoing} registered outgoing letter${outgoing === 1 ? '' : 's'}`;
+            document.getElementById('statRecruitmentsNote').textContent = recruits ? `${recruits} open recruitment record${recruits === 1 ? '' : 's'}` : 'No active recruitments';
+            document.getElementById('statDisciplinaryNote').textContent = disc ? `${disc} open disciplinary case${disc === 1 ? '' : 's'}` : 'No open disciplinary cases';
 
             const lettersHtml = DataStore.correspondence.slice(0, 5).map(c => {
                 const icon = c.type === 'Incoming' ? 'incoming' : 'outgoing';

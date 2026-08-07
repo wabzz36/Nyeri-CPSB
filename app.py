@@ -99,11 +99,14 @@ def payload():
     data = request.get_json(silent=True) or request.form.to_dict()
     upload = next(iter(request.files.values()), None)
     if upload and upload.filename:
-        extension = Path(secure_filename(upload.filename)).suffix
+        original_name = secure_filename(upload.filename)
+        extension = Path(original_name).suffix
         filename = f"{uuid.uuid4().hex}{extension}"
         upload.save(UPLOAD_DIR / filename)
         data["attachment_path"] = filename
         data["file_path"] = filename
+        data["attachment_name"] = original_name
+        data["attachment_content_type"] = upload.mimetype
         data["size"] = f"{(UPLOAD_DIR / filename).stat().st_size / 1024:.1f} KB"
     return {key: value for key, value in data.items() if value not in (None, "")}
 
