@@ -10,11 +10,11 @@
     <style>
         /* ===== CSS VARIABLES ===== */
         :root {
-            --primary: #003366;
-            --primary-light: #3B82F6;
-            --primary-dark: #172554;
-            --secondary: #15803D;
-            --secondary-light: #22C55E;
+            --primary: #22C55E;
+            --primary-light: #008325;
+            --primary-dark: #166534;
+            --secondary: #22C55E;
+            --secondary-light: #00712d;
             --accent: #F59E0B;
             --danger: #fd0000;
             --success: #16A34A;
@@ -35,10 +35,11 @@
             --shadow-md: 0 6px 12px rgba(0, 0, 0, .12);
             --shadow-lg: 0 12px 24px rgba(0, 0, 0, .15);
             --shadow-xl: 0 20px 40px rgba(0, 0, 0, .18);
+
             --radius: 12px;
             --radius-sm: 8px;
             --transition: all .3s ease;
-            --sidebar-width: 250px;
+            --sidebar-width: 260px;
         }
 
         *,
@@ -613,7 +614,7 @@
             left: 0;
             width: var(--sidebar-width);
             height: 100vh;
-            background: var(--primary);
+            background: rgb(0, 109, 31);
             color: var(--white);
             padding: 20px 0;
             overflow-y: auto;
@@ -653,7 +654,7 @@
             font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 0.8px;
-            color: rgba(255, 255, 255, 0.35);
+            color: rgb(246, 245, 244);
             padding: 12px 12px 6px;
             font-weight: 600;
         }
@@ -663,7 +664,7 @@
             gap: 12px;
             padding: 10px 14px;
             border-radius: var(--radius-sm);
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(255, 255, 255, 0.851);
             transition: var(--transition);
             font-weight: 500;
             font-size: 0.9rem;
@@ -674,7 +675,7 @@
             color: var(--white);
         }
         .sidebar-nav a.active {
-            background: rgba(255, 255, 255, 0.12);
+            background: #fca40073;
             color: var(--white);
         }
         .sidebar-nav a i {
@@ -684,14 +685,14 @@
         }
         .sidebar-nav a .badge {
             margin-left: auto;
-            background: rgba(255, 255, 255, 0.15);
-            color: var(--white);
+          
+            color: none;
         }
         .sidebar-footer {
             padding: 16px 20px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
             font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.4);
+            color: rgb(255, 117, 5);
         }
 
         .main-content {
@@ -1412,10 +1413,6 @@
             border: 1px solid var(--gray-200);
             text-align: center;
         }
-        .audit-stat-card.audit-stat-action { cursor: pointer; }
-        .audit-stat-card.audit-stat-action:hover,
-        .audit-stat-card.audit-stat-action.active { border-color: var(--primary); background: #eff6ff; }
-        .audit-stat-card.audit-stat-action:focus-visible { outline: 3px solid rgba(37, 99, 235, .35); outline-offset: 3px; }
         .audit-stat-card .number {
             font-size: 1.8rem;
             font-weight: 700;
@@ -2108,6 +2105,199 @@
             color: rgba(255, 255, 255, .75);
             font-size: .75rem;
         }
+
+        .functional-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            padding: 10px 24px;
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .functional-tabs a {
+            padding: 7px 12px;
+            border-radius: var(--radius-sm);
+            color: var(--gray-600);
+            font-size: .82rem;
+            font-weight: 600;
+        }
+        .functional-tabs a:hover,
+        .functional-tabs a.active {
+            color: var(--primary-dark);
+            background: #dcfce7;
+        }
+
+        /* ========== LANDING PAGE ========== */
+
+#landingPage {
+    min-height: 100vh;
+    background: #f8fafc;
+}
+
+/* Navigation */
+.landing-nav {
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 14px 0;
+}
+
+.landing-nav .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-brand img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.brand-subtitle {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Hero */
+.hero-section {
+    min-height: calc(100vh - 81px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+.hero-section .container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Hero Logo */
+.hero-logo {
+    margin-bottom: 24px;
+}
+
+.hero-logo img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+/* Heading */
+.hero-content h1 {
+    margin: 0;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #1f2937;
+}
+
+.hero-content h2 {
+    margin: 12px 0 20px;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 600;
+    color: #166534;
+}
+
+/* Description */
+.hero-content p {
+    max-width: 760px;
+    margin: 0 auto 32px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #6b7280;
+}
+
+/* Button */
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-lg {
+    padding: 14px 28px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #166534;
+    color: #ffffff;
+    border: none;
+    transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: #14532d;
+    transform: translateY(-2px);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .landing-nav {
+        padding: 10px 0;
+    }
+
+    .nav-brand img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .brand-title {
+        font-size: 15px;
+    }
+
+    .brand-subtitle {
+        font-size: 11px;
+    }
+
+    .hero-section {
+        padding: 40px 16px;
+    }
+
+    .hero-logo img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .btn-lg {
+        width: 100%;
+        max-width: 300px;
+    }
+}
     </style>
 </head>
 <body>
@@ -2115,29 +2305,60 @@
     <!-- TOAST -->
     <div class="toast-container" id="toastContainer"></div>
 
-    <!-- LANDING PAGE -->
-    <div id="landingPage">
-        <nav class="landing-nav">
-            <div class="container">
-                <div class="nav-brand">
-                   
-                
+   <div id="landingPage">
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="landing-nav">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="images/logo.jpeg" alt="Nyeri County Public Service Board Logo">
+                <div class="brand-text">
+                    <span class="brand-title">Nyeri County</span>
+                    <span class="brand-subtitle">Public Service Board</span>
+                </div>
             </div>
-        </nav>
-        <section class="hero-section">
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero-section">
+        <div class="container">
             <div class="hero-content">
+
                 <div class="hero-logo">
-                    <img src="images/logo.jpeg" alt="County Logo">
+                    <img 
+                        src="images/logo.jpeg" 
+                        alt="Nyeri County Public Service Board Logo"
+                    >
                 </div>
+
                 <h1>Nyeri County Public Service Board</h1>
+
                 <h2>Records Management System</h2>
-                <p>A secure, centralized platform for managing government records, incoming and outgoing correspondence, file tracking, recruitments, disciplinary cases, board meetings, document archiving, and departmental workflows.</p>
+
+                <p>
+                    A secure, centralized platform for managing government records,
+                    incoming and outgoing correspondence, file tracking, recruitments,
+                    disciplinary cases, board meetings, document archiving, and
+                    departmental workflows.
+                </p>
+
                 <div class="hero-buttons">
-                    <button class="btn btn-primary btn-lg" onclick="showLogin()"><i class="fas fa-sign-in-alt"></i> Login to System</button>
+                    <button 
+                        type="button"
+                        class="btn btn-primary btn-lg"
+                        onclick="showLogin()"
+                    >
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login to System
+                    </button>
                 </div>
+
             </div>
-        </section>
-    </div>
+        </div>
+    </section>
+
+</div>
 
     <!-- LOGIN -->
     <div id="loginPage" style="display:none;">
@@ -2150,21 +2371,13 @@
                     <small>Sign in to your account</small>
                 </div>
                 <form id="loginForm" onsubmit="handleLogin(event)">
-                    <div class="form-group"><label for="loginEmail">Email Address</label><input type="email" id="loginEmail" placeholder="admin@county.go.ke" required value="admin@county.go.ke" /></div>
+                    <div class="form-group"><label for="loginEmail">Email or Username</label><input type="text" id="loginEmail" placeholder="Email or username" required value="admin@county.go.ke" /></div>
                     <div class="form-group"><label for="loginPassword">Password</label><input type="password" id="loginPassword" placeholder="••••••••" required value="password123" /></div>
-                    <div class="form-group"><label for="loginRole">Select Role</label>
-                        <select id="loginRole">
-                            <option value="superadmin">Super Admin</option>
-                            <option value="registry">Registry Officer</option>
-                            <option value="head">Department Officer</option>
-                            <option value="secretary">Board Secretary</option>
-                        </select>
-                    </div>
-                    <div class="form-options"><label><input type="checkbox" checked /> Remember me</label><a href="#" onclick="alert('Contact a system administrator to reset your password.');return false;">Forgot password?</a></div>
+                    <div id="loginError" role="alert" aria-live="polite" style="display:none;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:16px;font-size:0.9rem;"></div>
+                    <div class="form-options"><label><input type="checkbox" checked /> Remember me</label></div>
                     <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-sign-in-alt"></i> Sign In</button>
                 </form>
-                <div class="register-link">Don't have an account? <a href="#" onclick="alert('Contact system administrator to create an account.');return false;">Contact Admin</a></div>
-                <div style="margin-top:16px;text-align:center;font-size:0.8rem;color:var(--gray-400);"><span>Demo: any password, choose role below</span></div>
+                <div style="margin-top:16px;text-align:center;font-size:0.8rem;color:var(--gray-400);"><span>Your access level is assigned by the system administrator.</span></div>
             </div>
         </div>
     </div>
@@ -2215,9 +2428,11 @@
                         <div class="avatar" id="userAvatar">A</div>
                         <span class="user-name" id="userNameDisplay">Admin</span>
                         <span class="role-tag" id="userRoleDisplay">Super Admin</span>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="openPasswordModal()" title="Change password"><i class="fas fa-key"></i></button>
                     </div>
                 </div>
             </header>
+            <nav class="functional-tabs" id="functionalTabs" aria-label="Available functions"></nav>
 
             <!-- ===== DASHBOARD ===== -->
             <section class="page-section active" id="page-dashboard">
@@ -2302,7 +2517,6 @@
             <section class="page-section" id="page-movement">
                 <div class="flex justify-between items-center flex-wrap gap-4 mb-4">
                     <h2 style="font-size:1.2rem;font-weight:600;">File Movement Tracking</h2>
-                    <button class="btn btn-primary btn-sm" onclick="openModal('movementModal')"><i class="fas fa-plus"></i> New File Transfer</button>
                 </div>
                 <div class="tracking-stats" id="movementStats">
                     <div class="tracking-stat"><div class="number" id="movInTransit">0</div><div class="label">Files In Transit</div></div>
@@ -2358,6 +2572,12 @@
             <!-- ===== REPORTS ===== -->
             <section class="page-section" id="page-reports">
                 <h2 style="font-size:1.2rem;font-weight:600;margin-bottom:16px;">Reports &amp; Analytics</h2>
+                <div class="card mb-4"><div class="card-header"><span class="card-title">Report Filters</span><button class="btn btn-outline btn-sm" type="button" onclick="clearReportFilters()"><i class="fas fa-undo"></i> Clear</button></div><div class="form-row">
+                    <div class="form-group"><label for="reportStart">From date and time</label><input type="datetime-local" id="reportStart" /></div>
+                    <div class="form-group"><label for="reportEnd">To date and time</label><input type="datetime-local" id="reportEnd" /></div>
+                    <div class="form-group"><label for="reportDepartment">Department</label><select id="reportDepartment"><option value="">All departments</option></select></div>
+                    <div class="form-group"><label for="reportStatus">Status</label><input type="text" id="reportStatus" placeholder="Any status" /></div>
+                </div></div>
                 <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;">
                     <button class="btn btn-outline" onclick="generateReport('files')"><i class="fas fa-folder"></i> File Registry Report</button>
                     <button class="btn btn-outline" onclick="generateReport('correspondence')"><i class="fas fa-envelope"></i> Correspondence Report</button>
@@ -2380,10 +2600,10 @@
             <section class="page-section" id="page-audit">
                 <h2 style="font-size:1.2rem;font-weight:600;margin-bottom:16px;">Audit &amp; Activity Logs</h2>
                 <div class="audit-stats" id="auditStats">
-                    <div class="audit-stat-card audit-stat-action" role="button" tabindex="0" data-audit-type="" onclick="setAuditQuickFilter('')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setAuditQuickFilter('')}"><div class="number" id="auditTotal">0</div><div class="label">Total Activities</div></div>
-                    <div class="audit-stat-card audit-stat-action" role="button" tabindex="0" data-audit-type="file" onclick="setAuditQuickFilter('file')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setAuditQuickFilter('file')}"><div class="number" id="auditFiles">0</div><div class="label">File Actions</div></div>
-                    <div class="audit-stat-card audit-stat-action" role="button" tabindex="0" data-audit-type="letter" onclick="setAuditQuickFilter('letter')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setAuditQuickFilter('letter')}"><div class="number" id="auditLetters">0</div><div class="label">Letter Actions</div></div>
-                    <div class="audit-stat-card audit-stat-action" role="button" tabindex="0" data-audit-type="user" onclick="setAuditQuickFilter('user')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setAuditQuickFilter('user')}"><div class="number" id="auditUsers">0</div><div class="label">User Actions</div></div>
+                    <div class="audit-stat-card"><div class="number" id="auditTotal">0</div><div class="label">Total Activities</div></div>
+                    <div class="audit-stat-card"><div class="number" id="auditFiles">0</div><div class="label">File Actions</div></div>
+                    <div class="audit-stat-card"><div class="number" id="auditLetters">0</div><div class="label">Letter Actions</div></div>
+                    <div class="audit-stat-card"><div class="number" id="auditUsers">0</div><div class="label">Active Users</div></div>
                 </div>
                 <div class="card">
                     <div class="flex justify-between items-center flex-wrap gap-4 mb-4">
@@ -2423,7 +2643,7 @@
                 <div class="card">
                     <div class="search-bar">
                         <input type="text" placeholder="Search users..." id="userSearch" oninput="filterUsers()" />
-                        <select id="userRoleFilter" onchange="filterUsers()"><option value="">All Roles</option><option>Administrator</option><option>Registry Officer</option><option>Department Officer</option><option>Board Secretary</option></select>
+                        <select id="userRoleFilter" onchange="filterUsers()"><option value="">All Roles</option><option value="superadmin">Super Admin</option><option value="registry">Registry Officer</option><option value="hr">HR</option><option value="secretary">Secretary</option></select>
                         <select id="userDeptFilter" onchange="filterUsers()"><option value="">All Departments</option><option>Finance</option><option>Health</option><option>Education</option><option>Agriculture</option></select>
                     </div>
                     <div class="table-wrapper">
@@ -2448,7 +2668,7 @@
                     </div>
                     <div class="table-wrapper">
                         <table>
-                            <thead><tr><th>Ref #</th><th>Position</th><th>Department</th><th>Deadline</th><th>Status</th><th>Actions</th></tr></thead>
+                            <thead><tr><th>Ref #</th><th>Position</th><th>Department</th><th>Financial Year</th><th>Deadline</th><th>Status</th><th>Actions</th></tr></thead>
                             <tbody id="recruitmentTableBody"></tbody>
                         </table>
                     </div>
@@ -2545,7 +2765,7 @@
                     <div class="form-group"><label>Subject *</label><input type="text" id="fileTitle" placeholder="Enter file subject" required /></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label>Department *</label><select id="fileDepartment" required><option value="">Select...</option><option>Finance &amp; Economic Planning</option><option>Health Services</option><option>Education &amp; ICT</option><option>Agriculture &amp; Livestock</option><option>Infrastructure &amp; Transport</option><option>Lands &amp; Physical Planning</option></select></div>
+                    <div class="form-group"><label>Department *</label><select id="fileDepartment" required><option value="">Select...</option></select></div>
                     <div class="form-group"><label>Assigned Officer</label>
                         <select id="fileOwner">
                             <option value="">Select Officer</option>
@@ -2553,6 +2773,7 @@
                     </div>
                 </div>
                 <div class="form-group"><label>Status</label><select id="fileStatus"><option>active</option><option>in transit</option><option>archived</option><option>returned</option></select></div>
+                <div class="form-group"><label>Use a saved document</label><select id="fileSavedDocument"><option value="">Select a saved document...</option></select></div>
                 <div class="form-group"><label>Attach Document (optional)</label><input type="file" id="fileAttachment" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" /></div>
                 <div class="modal-footer"><button type="button" class="btn btn-outline" onclick="closeModal('fileModal')">Cancel</button><button type="submit" class="btn btn-primary">Create File</button></div>
             </form>
@@ -2574,6 +2795,7 @@
                 </div>
                 <div class="form-group"><label>Subject *</label><input type="text" id="letterSubject" placeholder="Subject" required /></div>
                 <div class="form-group"><label>Date</label><input type="date" id="letterDate" /></div>
+                <div class="form-group"><label>Use a saved scan</label><select id="letterSavedDocument"><option value="">Select a saved document...</option></select></div>
                 <div class="form-group"><label>Attach Scanned Letter (optional)</label><input type="file" id="letterAttachment" accept=".pdf,.png,.jpg,.jpeg" /></div>
                 <div class="modal-footer"><button type="button" class="btn btn-outline" onclick="closeModal('letterModal')">Cancel</button><button type="submit" class="btn btn-primary">Register</button></div>
             </form>
@@ -2591,7 +2813,7 @@
                 </div>
                 <div class="form-row">
                     <div class="form-group"><label>From *</label><input type="text" id="movementFrom" placeholder="Current holder" required /></div>
-                    <div class="form-group"><label>To *</label><input type="text" id="movementTo" placeholder="New holder" required /></div>
+                    <div class="form-group"><label>To *</label><select id="movementTo" required><option value="">Select recipient</option></select></div>
                 </div>
                 <div class="form-group"><label>Reason</label><input type="text" id="movementReason" placeholder="Reason for transfer" /></div>
                 <div class="form-group"><label>Attach Transfer Note (optional)</label><input type="file" id="movementAttachment" accept=".pdf,.doc,.docx" /></div>
@@ -2611,7 +2833,8 @@
                     <div class="form-group"><label>Category *</label><select id="minutesCategory" required><option value="">Select...</option><option>Board Meeting</option><option>Departmental</option><option>Annual General</option></select></div>
                 </div>
                 <div class="form-group"><label>Status</label><select id="minutesStatus"><option>Draft</option><option>Review</option><option>Approved</option><option>Published</option></select></div>
-                <div class="form-group"><label>Upload Minutes File (PDF/Word)</label><input type="file" id="minutesAttachment" accept=".pdf,.doc,.docx" required /></div>
+                <div class="form-group"><label>Use a saved document</label><select id="minutesSavedDocument"><option value="">Select a saved document...</option></select></div>
+                <div class="form-group"><label>Upload Minutes File (PDF/Word)</label><input type="file" id="minutesAttachment" accept=".pdf,.doc,.docx" /></div>
                 <div class="modal-footer"><button type="button" class="btn btn-outline" onclick="closeModal('minutesModal')">Cancel</button><button type="submit" class="btn btn-primary">Upload</button></div>
             </form>
         </div>
@@ -2625,9 +2848,10 @@
                 <div class="form-group"><label>Document Name *</label><input type="text" id="docName" placeholder="Document name" required /></div>
                 <div class="form-row">
                     <div class="form-group"><label>Type *</label><select id="docType" required><option value="PDF">PDF</option><option value="Word">Word</option><option value="Image">Image</option><option value="Excel">Excel</option></select></div>
-                    <div class="form-group"><label>Department</label><select id="docDepartment"><option value="">Select...</option><option>Finance</option><option>Health</option><option>Education</option></select></div>
+                    <div class="form-group"><label>Department</label><select id="docDepartment"><option value="">Select...</option></select></div>
                 </div>
-                <div class="form-group"><label>File *</label><input type="file" id="docFile" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.xls,.xlsx" required /></div>
+                <div class="form-group"><label>Use a saved document</label><select id="documentSavedDocument"><option value="">Select a saved document...</option></select></div>
+                <div class="form-group"><label>File *</label><input type="file" id="docFile" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.xls,.xlsx" /></div>
                 <div class="modal-footer"><button type="button" class="btn btn-outline" onclick="closeModal('documentModal')">Cancel</button><button type="submit" class="btn btn-primary">Upload</button></div>
             </form>
         </div>
@@ -2643,8 +2867,8 @@
                     <div class="form-group"><label>Email *</label><input type="email" id="userEmail" placeholder="email@county.go.ke" required /></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label>Role *</label><select id="userRole" required><option value="">Select...</option><option>Administrator</option><option>Registry Officer</option><option>Department Officer</option><option>Board Secretary</option></select></div>
-                    <div class="form-group"><label>Department</label><select id="userDepartment"><option value="">Select...</option><option>Finance</option><option>Health</option><option>Education</option><option>Agriculture</option><option>Infrastructure</option><option>Lands</option></select></div>
+                    <div class="form-group"><label>Role *</label><select id="userRole" required><option value="">Select...</option><option value="superadmin">Super Admin</option><option value="registry">Registry Officer</option><option value="hr">HR</option><option value="secretary">Secretary</option></select></div>
+                    <div class="form-group"><label>Department</label><select id="userDepartment"><option value="">Select...</option></select></div>
                 </div>
                 <div class="form-group"><label>Password *</label><input type="password" id="userPassword" placeholder="••••••••" required minlength="6" /></div>
                 <div class="modal-footer"><button type="button" class="btn btn-outline" onclick="closeModal('userModal')">Cancel</button><button type="submit" class="btn btn-primary">Add User</button></div>
@@ -2659,7 +2883,10 @@
             <form id="recruitmentForm" enctype="multipart/form-data">
                 <div class="form-group"><label>Position Title *</label><input type="text" id="recruitmentTitle" placeholder="e.g. Senior Finance Officer" required /></div>
                 <div class="form-row">
-                    <div class="form-group"><label>Department *</label><select id="recruitmentDepartment" required><option value="">Select...</option><option>Finance &amp; Economic Planning</option><option>Health Services</option><option>Education &amp; ICT</option></select></div>
+                    <div class="form-group"><label>Department *</label><select id="recruitmentDepartment" required><option value="">Select...</option></select></div>
+                    <div class="form-group"><label>Financial Year *</label><input type="text" id="recruitmentFinancialYear" placeholder="e.g. 2026/2027" pattern="[0-9]{4}/[0-9]{4}" title="Enter the financial year as YYYY/YYYY, for example 2026/2027" required /></div>
+                </div>
+                <div class="form-row">
                     <div class="form-group"><label>Deadline</label><input type="date" id="recruitmentDeadline" /></div>
                 </div>
                 <div class="form-group"><label>Status</label><select id="recruitmentStatus"><option>Draft</option><option>In Progress</option><option>Closed</option></select></div>
@@ -2677,7 +2904,7 @@
                 <div class="form-group"><label>Officer Name *</label><input type="text" id="discOfficer" placeholder="Full name" required /></div>
                 <div class="form-group"><label>Allegation *</label><input type="text" id="discAllegation" placeholder="Brief description" required /></div>
                 <div class="form-row">
-                    <div class="form-group"><label>Department</label><select id="discDepartment"><option value="">Select...</option><option>Finance</option><option>Health</option><option>Education</option></select></div>
+                    <div class="form-group"><label>Department</label><select id="discDepartment"><option value="">Select...</option></select></div>
                     <div class="form-group"><label>Status</label><select id="discStatus"><option>Under Review</option><option>Awaiting Board</option><option>Decided</option></select></div>
                 </div>
                 <div class="form-group"><label>Attach Evidence (optional)</label><input type="file" id="discAttachment" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" /></div>
@@ -2702,6 +2929,17 @@
     </div>
 
     <!-- ===== NEW MODALS FOR VIEW/EDIT ===== -->
+    <div class="modal-overlay" id="passwordModal">
+        <div class="modal">
+            <div class="modal-header"><h2><i class="fas fa-key" style="color:var(--primary);margin-right:8px;"></i> Change Password</h2><button class="modal-close" onclick="closeModal('passwordModal')">&times;</button></div>
+            <form id="passwordForm">
+                <div class="form-group"><label for="oldPassword">Old password</label><input type="password" id="oldPassword" required autocomplete="current-password"></div>
+                <div class="form-group"><label for="newPassword">New password</label><input type="password" id="newPassword" required minlength="6" autocomplete="new-password"></div>
+                <div class="form-group"><label for="confirmNewPassword">Confirm new password</label><input type="password" id="confirmNewPassword" required minlength="6" autocomplete="new-password"></div>
+                <div class="modal-footer"><button type="button" class="btn btn-outline" onclick="closeModal('passwordModal')">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
     <!-- Detail Modal -->
     <div class="modal-overlay" id="detailModal">
         <div class="modal">
@@ -2764,16 +3002,12 @@
             superadmin: ['dashboard', 'files', 'correspondence', 'movement', 'minutes', 'documents', 'reports', 'audit',
                 'users', 'recruitment', 'disciplinary', 'departments', 'settings'
             ],
-            registry: ['dashboard', 'files', 'correspondence'],
-            head: ['dashboard', 'correspondence', 'movement', 'reports', 'departments'],
-            secretary: ['dashboard', 'files', 'correspondence', 'minutes', 'movement', 'reports'],
-            'Registry Officer': ['dashboard', 'files', 'correspondence'],
-            'Department Officer': ['dashboard', 'correspondence', 'movement', 'reports', 'departments'],
-            'Board Secretary': ['dashboard', 'files', 'correspondence', 'minutes', 'movement', 'reports']
+            registry: ['dashboard', 'files', 'correspondence', 'movement', 'documents', 'reports'],
+            hr: ['dashboard', 'files', 'correspondence', 'movement', 'documents', 'recruitment', 'disciplinary', 'departments', 'reports'],
+            secretary: ['dashboard', 'files', 'correspondence', 'minutes', 'movement', 'documents', 'reports']
         };
-        const roleLabels = { superadmin: 'Super Admin', registry: 'Registry Officer', head: 'Department Officer',
-            secretary: 'Board Secretary', 'Registry Officer': 'Registry Officer', 'Department Officer': 'Department Officer',
-            'Board Secretary': 'Board Secretary' };
+        const roleLabels = { superadmin: 'Super Admin', registry: 'Registry Officer', hr: 'HR', secretary: 'Secretary' };
+        const roleAliases = { administrator: 'superadmin', 'registry officer': 'registry', head: 'hr', 'department officer': 'hr', 'board secretary': 'secretary' };
 
         // ===== API BASE =====
         const API_BASE = '/api';
@@ -2794,6 +3028,7 @@
             disciplinary: [],
             departments: [],
             audit: [],
+            notifications: [],
             settings: {},
             nextId: { file: 1, corr: 1, minutes: 1, document: 1, movement: 1, user: 1, recruitment: 1, disciplinary: 1,
                 dept: 1, audit: 1 }
@@ -2852,11 +3087,11 @@
                     document.getElementById('letterRef').value = `00${num}`;
                 }
                 const el = document.getElementById('letterDate');
-                if (!el.value) el.value = toNairobiDateValue();
+                if (!el.value) el.value = new Date().toISOString().split('T')[0];
             }
             if (id === 'minutesModal') {
                 const el = document.getElementById('minutesDate');
-                if (!el.value) el.value = toNairobiDateValue();
+                if (!el.value) el.value = new Date().toISOString().split('T')[0];
             }
         }
 
@@ -2888,7 +3123,7 @@
                 { id: 'dashboard', label: 'Dashboard', icon: 'fa-th-large' },
                 { id: 'files', label: 'File Registry', icon: 'fa-folder' },
                 { id: 'correspondence', label: 'Correspondence', icon: 'fa-envelope' },
-                { id: 'movement', label: 'File Movement', icon: 'fa-exchange-alt' },
+                { id: 'movement', label: 'File Tracking', icon: 'fa-exchange-alt' },
                 { id: 'minutes', label: 'Board Minutes', icon: 'fa-clipboard-list' },
                 { id: 'documents', label: 'Document Storage', icon: 'fa-file-pdf' },
                 { id: 'reports', label: 'Reports', icon: 'fa-chart-bar' },
@@ -2904,10 +3139,8 @@
                 systemItems = [];
             pages.forEach(p => {
                 if (allowed.includes(p.id)) {
-                    const count = getCountForPage(p.id);
-                    const badgeHtml = count > 0 ? `<span class="badge">${count}</span>` : '';
                     const item =
-                        `<a href="#" data-page="${p.id}" onclick="navigateTo('${p.id}')"><i class="fas ${p.icon}"></i> ${p.label} ${badgeHtml}</a>`;
+                        `<a href="#" data-page="${p.id}" onclick="navigateTo('${p.id}')"><i class="fas ${p.icon}"></i> ${p.label}</a>`;
                     if (['dashboard', 'files', 'correspondence', 'movement', 'minutes', 'documents', 'recruitment',
                             'disciplinary', 'departments'
                         ].includes(p.id)) mainItems.push(item);
@@ -3065,7 +3298,7 @@
                 returned: 'badge-blue' };
             tbody.innerHTML = DataStore.files.map(f => {
                 const officerName = DataStore.users.find(u => u.id == f.officer_id)?.name || f.officer || 'Unassigned';
-                return `<tr><td><strong>${f.number}</strong></td><td>${f.subject}</td><td>${f.department || ''}</td><td>${officerName}</td><td><span class="badge ${statusMap[f.status] || 'badge-gray'}">${f.status}</span></td><td>${f.last_movement ? f.last_movement.slice(0,10) : ''}</td><td>${f.docs || 0}</td><td><div class="actions"><button class="btn-view" onclick="showDetails('files', ${f.id})"><i class="fas fa-eye"></i></button><button class="btn-edit" onclick="openEditFile(${f.id})"><i class="fas fa-edit"></i></button><button class="btn-delete" onclick="deleteItem('files', ${f.id})"><i class="fas fa-trash"></i></button></div></td></tr>`;
+                return `<tr><td><strong>${f.number}</strong></td><td>${f.subject}</td><td>${f.department || ''}</td><td>${officerName}</td><td><span class="badge ${statusMap[f.status] || 'badge-gray'}">${f.status}</span></td><td>${f.last_movement ? f.last_movement.slice(0,10) : ''}</td><td>${f.docs || 0}</td><td><div class="actions"><button class="btn-view" onclick="showDetails('files', ${f.id})"><i class="fas fa-eye"></i></button><button class="btn-edit" onclick="openEditFile(${f.id})"><i class="fas fa-edit"></i></button><button class="btn-secondary btn-sm" onclick="shareRecord('files', ${f.id})" title="Move or share file"><i class="fas fa-share"></i></button><button class="btn-delete" onclick="deleteItem('files', ${f.id})"><i class="fas fa-trash"></i></button></div></td></tr>`;
             }).join('');
         }
 
@@ -3085,7 +3318,7 @@
                 returned: 'badge-blue' };
             tbody.innerHTML = filtered.map(f => {
                 const officerName = DataStore.users.find(u => u.id == f.officer_id)?.name || f.officer || 'Unassigned';
-                return `<tr><td><strong>${f.number}</strong></td><td>${f.subject}</td><td>${f.department || ''}</td><td>${officerName}</td><td><span class="badge ${statusMap[f.status] || 'badge-gray'}">${f.status}</span></td><td>${f.last_movement ? f.last_movement.slice(0,10) : ''}</td><td>${f.docs || 0}</td><td><div class="actions"><button class="btn-view" onclick="showDetails('files', ${f.id})"><i class="fas fa-eye"></i></button><button class="btn-edit" onclick="openEditFile(${f.id})"><i class="fas fa-edit"></i></button><button class="btn-delete" onclick="deleteItem('files', ${f.id})"><i class="fas fa-trash"></i></button></div></td></tr>`;
+                return `<tr><td><strong>${f.number}</strong></td><td>${f.subject}</td><td>${f.department || ''}</td><td>${officerName}</td><td><span class="badge ${statusMap[f.status] || 'badge-gray'}">${f.status}</span></td><td>${f.last_movement ? f.last_movement.slice(0,10) : ''}</td><td>${f.docs || 0}</td><td><div class="actions"><button class="btn-view" onclick="showDetails('files', ${f.id})"><i class="fas fa-eye"></i></button><button class="btn-edit" onclick="openEditFile(${f.id})"><i class="fas fa-edit"></i></button><button class="btn-secondary btn-sm" onclick="shareRecord('files', ${f.id})" title="Move or share file"><i class="fas fa-share"></i></button><button class="btn-delete" onclick="deleteItem('files', ${f.id})"><i class="fas fa-trash"></i></button></div></td></tr>`;
             }).join('');
         }
 
@@ -3096,7 +3329,7 @@
             const statusMap = { processed: 'badge-green', pending: 'badge-yellow', dispatched: 'badge-blue',
                 received: 'badge-purple' };
             tbody.innerHTML = DataStore.correspondence.map(c =>
-                `<tr><td><strong>${c.ref}</strong></td><td><span class="badge ${c.type === 'Incoming' ? 'badge-blue' : 'badge-green'}">${c.type}</span></td><td>${c.sender}</td><td>${c.recipient}</td><td>${c.subject}</td><td>${c.date || ''}</td><td><span class="badge ${statusMap[c.status] || 'badge-gray'}">${c.status}</span></td><td><div class="actions"><button class="btn-view" onclick="showDetails('correspondence', ${c.id})"><i class="fas fa-eye"></i></button><button class="btn-edit" onclick="openEditCorrespondence(${c.id})"><i class="fas fa-edit"></i></button><button class="btn-delete" onclick="deleteItem('correspondence', ${c.id})"><i class="fas fa-trash"></i></button></div></td></tr>`
+                `<tr><td><strong>${c.ref}</strong></td><td><span class="badge ${c.type === 'Incoming' ? 'badge-blue' : 'badge-green'}">${c.type}</span></td><td>${c.sender}</td><td>${c.recipient}</td><td>${c.subject}</td><td>${c.date || ''}</td><td><span class="badge ${statusMap[c.status] || 'badge-gray'}">${c.status}</span></td><td><div class="actions"><button class="btn-view" onclick="showDetails('correspondence', ${c.id})"><i class="fas fa-eye"></i></button><button class="btn-edit" onclick="openEditCorrespondence(${c.id})"><i class="fas fa-edit"></i></button><button class="btn-secondary btn-sm" onclick="shareRecord('correspondence', ${c.id})" title="Move or share correspondence"><i class="fas fa-share"></i></button><button class="btn-delete" onclick="deleteItem('correspondence', ${c.id})"><i class="fas fa-trash"></i></button></div></td></tr>`
             ).join('');
         }
 
@@ -3114,7 +3347,7 @@
             const statusMap = { processed: 'badge-green', pending: 'badge-yellow', dispatched: 'badge-blue',
                 received: 'badge-purple' };
             tbody.innerHTML = filtered.map(c =>
-                `<tr><td><strong>${c.ref}</strong></td><td><span class="badge ${c.type === 'Incoming' ? 'badge-blue' : 'badge-green'}">${c.type}</span></td><td>${c.sender}</td><td>${c.recipient}</td><td>${c.subject}</td><td>${c.date || ''}</td><td><span class="badge ${statusMap[c.status] || 'badge-gray'}">${c.status}</span></td><td><div class="actions"><button class="btn-view" onclick="showDetails('correspondence', ${c.id})"><i class="fas fa-eye"></i></button><button class="btn-edit" onclick="openEditCorrespondence(${c.id})"><i class="fas fa-edit"></i></button><button class="btn-delete" onclick="deleteItem('correspondence', ${c.id})"><i class="fas fa-trash"></i></button></div></td></tr>`
+                `<tr><td><strong>${c.ref}</strong></td><td><span class="badge ${c.type === 'Incoming' ? 'badge-blue' : 'badge-green'}">${c.type}</span></td><td>${c.sender}</td><td>${c.recipient}</td><td>${c.subject}</td><td>${c.date || ''}</td><td><span class="badge ${statusMap[c.status] || 'badge-gray'}">${c.status}</span></td><td><div class="actions"><button class="btn-view" onclick="showDetails('correspondence', ${c.id})"><i class="fas fa-eye"></i></button><button class="btn-edit" onclick="openEditCorrespondence(${c.id})"><i class="fas fa-edit"></i></button><button class="btn-secondary btn-sm" onclick="shareRecord('correspondence', ${c.id})" title="Move or share correspondence"><i class="fas fa-share"></i></button><button class="btn-delete" onclick="deleteItem('correspondence', ${c.id})"><i class="fas fa-trash"></i></button></div></td></tr>`
             ).join('');
         }
 
@@ -3144,7 +3377,7 @@
             const statusMap = { Approved: 'badge-green', Published: 'badge-blue', Draft: 'badge-yellow',
                 Review: 'badge-orange' };
             tbody.innerHTML = DataStore.minutes.map(m =>
-                `<tr><td><strong>${m.title}</strong></td><td>${m.date || ''}</td><td><span class="badge badge-purple">${m.category || 'Board Meeting'}</span></td><td>${m.uploaded || ''}</td><td><span class="badge ${statusMap[m.status] || 'badge-gray'}">${m.status || 'Draft'}</span></td><td><div class="actions"><button class="btn-view" onclick="showDetails('minutes', ${m.id})"><i class="fas fa-eye"></i></button><button class="btn-edit" onclick="openEditMinutes(${m.id})"><i class="fas fa-edit"></i></button><button class="btn-delete" onclick="deleteItem('minutes', ${m.id})"><i class="fas fa-trash"></i></button><button class="btn-download" onclick="downloadFile('${m.file_path || ''}', '${m.title}.pdf')"><i class="fas fa-download"></i></button></div></td></tr>`
+                `<tr><td><strong>${m.title}</strong></td><td>${m.date || ''}</td><td><span class="badge badge-purple">${m.category || 'Board Meeting'}</span></td><td>${m.uploaded || ''}</td><td><span class="badge ${statusMap[m.status] || 'badge-gray'}">${m.status || 'Draft'}</span></td><td><div class="actions"><button class="btn-view" onclick="showDetails('minutes', ${m.id})"><i class="fas fa-eye"></i></button><button class="btn-edit" onclick="openEditMinutes(${m.id})"><i class="fas fa-edit"></i></button><button class="btn-secondary btn-sm" onclick="shareRecord('minutes', ${m.id})"><i class="fas fa-share"></i></button><button class="btn-delete" onclick="deleteItem('minutes', ${m.id})"><i class="fas fa-trash"></i></button><button class="btn-download" onclick="downloadFile('${m.file_path || ''}', '${m.title}.pdf')"><i class="fas fa-download"></i></button></div></td></tr>`
             ).join('');
         }
 
@@ -3172,7 +3405,7 @@
             const tbody = document.getElementById('documentTableBody');
             if (!tbody) return;
             tbody.innerHTML = DataStore.documents.map(d =>
-                `<tr><td><strong>${d.name}</strong></td><td><span class="badge badge-gray">${d.type || 'PDF'}</span></td><td>${d.size || '0 KB'}</td><td>${d.uploaded || ''}</td><td>${d.department || '—'}</td><td><div class="actions"><button class="btn-view" onclick="showDetails('documents', ${d.id})"><i class="fas fa-eye"></i></button><button class="btn-download" onclick="downloadFile('${d.file_path || ''}', '${d.name}')"><i class="fas fa-download"></i></button><button class="btn-delete" onclick="deleteItem('documents', ${d.id})"><i class="fas fa-trash"></i></button></div></td></tr>`
+                `<tr><td><strong>${d.name}</strong></td><td><span class="badge badge-gray">${d.type || 'PDF'}</span></td><td>${d.size || '0 KB'}</td><td>${d.uploaded || ''}</td><td>${d.department || '—'}</td><td><div class="actions"><button class="btn-view" onclick="showDetails('documents', ${d.id})"><i class="fas fa-eye"></i></button><button class="btn-secondary btn-sm" onclick="shareRecord('documents', ${d.id})"><i class="fas fa-share"></i></button><button class="btn-download" onclick="downloadFile('${d.file_path || ''}', '${d.name}')"><i class="fas fa-download"></i></button><button class="btn-delete" onclick="deleteItem('documents', ${d.id})"><i class="fas fa-trash"></i></button></div></td></tr>`
             ).join('');
         }
 
@@ -3228,10 +3461,10 @@
                 .size;
 
             const roleColors = {
-                Administrator: 'badge-red',
+                'Super Admin': 'badge-red',
                 'Registry Officer': 'badge-blue',
-                'Department Officer': 'badge-purple',
-                'Board Secretary': 'badge-cyan'
+                HR: 'badge-purple',
+                Secretary: 'badge-cyan'
             };
             tbody.innerHTML = DataStore.users.map(u => {
                 const initials = u.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
@@ -3239,7 +3472,8 @@
                     '#1E3A8A';
                 const statusText = u.active !== false ? 'Active' : 'Inactive';
                 const statusBadge = u.active !== false ? 'badge-green' : 'badge-red';
-                return `<tr><td><div class="flex items-center gap-2"><div class="avatar" style="width:32px;height:32px;border-radius:50%;background:${bgColor};color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:0.8rem;">${initials}</div>${u.name}</div></td><td>${u.email}</td><td>${u.department || '—'}</td><td><span class="badge ${roleColors[u.role] || 'badge-gray'}">${u.role || 'User'}</span></td><td><span class="badge ${statusBadge}">${statusText}</span></td><td><div class="actions"><button class="btn-view" onclick="showDetails('users', ${u.id})"><i class="fas fa-eye"></i></button><button class="btn-edit" onclick="editUser(${u.id})"><i class="fas fa-edit"></i></button><button class="btn-${u.active !== false ? 'warning' : 'success'}" onclick="toggleUserActive(${u.id})"><i class="fas ${u.active !== false ? 'fa-pause' : 'fa-play'}"></i></button><button class="btn-download" onclick="resetUserPassword(${u.id})"><i class="fas fa-key"></i></button><button class="btn-delete" onclick="deleteItem('users', ${u.id})"><i class="fas fa-trash"></i></button></div></td></tr>`;
+                const displayRole = roleLabels[canonicalRole(u.role)] || u.role || 'User';
+                return `<tr><td><div class="flex items-center gap-2"><div class="avatar" style="width:32px;height:32px;border-radius:50%;background:${bgColor};color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:0.8rem;">${initials}</div>${u.name}</div></td><td>${u.email}</td><td>${u.department || '—'}</td><td><span class="badge ${roleColors[displayRole] || 'badge-gray'}">${displayRole}</span></td><td><span class="badge ${statusBadge}">${statusText}</span></td><td><div class="actions"><button class="btn-view" onclick="showDetails('users', ${u.id})"><i class="fas fa-eye"></i></button><button class="btn-edit" onclick="editUser(${u.id})"><i class="fas fa-edit"></i></button><button class="btn-${u.active !== false ? 'warning' : 'success'}" onclick="toggleUserActive(${u.id})"><i class="fas ${u.active !== false ? 'fa-pause' : 'fa-play'}"></i></button><button class="btn-download" onclick="resetUserPassword(${u.id})"><i class="fas fa-key"></i></button><button class="btn-delete" onclick="deleteItem('users', ${u.id})"><i class="fas fa-trash"></i></button></div></td></tr>`;
             }).join('');
         }
 
@@ -3286,7 +3520,7 @@
             if (!tbody) return;
             const statusMap = { 'Draft': 'badge-gray', 'In Progress': 'badge-yellow', 'Completed': 'badge-green' };
             tbody.innerHTML = DataStore.recruitments.map(r =>
-                `<tr><td><strong>${r.ref}</strong></td><td>${r.title}</td><td>${r.department || ''}</td><td>${r.deadline || ''}</td><td><span class="badge ${statusMap[r.status] || 'badge-gray'}">${r.status || 'Draft'}</span></td><td><div class="actions"><button class="btn-view" onclick="viewRecruitmentWorkflow(${r.id})"><i class="fas fa-eye"></i></button><button class="btn-edit" onclick="editRecruitment(${r.id})"><i class="fas fa-edit"></i></button><button class="btn-delete" onclick="deleteItem('recruitments', ${r.id})"><i class="fas fa-trash"></i></button></div></td></tr>`
+                `<tr><td><strong>${r.ref}</strong></td><td>${r.title}</td><td>${r.department || ''}</td><td>${r.financial_year || '—'}</td><td>${r.deadline || ''}</td><td><span class="badge ${statusMap[r.status] || 'badge-gray'}">${r.status || 'Draft'}</span></td><td><div class="actions"><button class="btn-view" onclick="viewRecruitmentWorkflow(${r.id})"><i class="fas fa-eye"></i></button><button class="btn-edit" onclick="editRecruitment(${r.id})"><i class="fas fa-edit"></i></button><button class="btn-delete" onclick="deleteItem('recruitments', ${r.id})"><i class="fas fa-trash"></i></button></div></td></tr>`
             ).join('');
         }
 
@@ -3309,7 +3543,7 @@
                 'Job Advertisement', 'Applications Received', 'Registration & Acknowledgement',
                 'Screening of Applications', 'Shortlisting', 'Publish Shortlisted Candidates',
                 'Interview Invitations', 'Interview Process', 'Scoring & Selection',
-                'Background Verification', 'Approval by CPSB', 'Appointment Letter',
+                'Background Verification', 'Approval by CPSB', 'Appointed/Selected',
                 'Acceptance by Candidate', 'Deployment to Department', 'Induction / Orientation',
                 'Employee Record Created'
             ];
@@ -3386,7 +3620,7 @@
                 { id: 12, stage_name: 'Scoring & Selection', status: 'Pending' },
                 { id: 13, stage_name: 'Background Verification', status: 'Pending' },
                 { id: 14, stage_name: 'Approval by CPSB', status: 'Pending' },
-                { id: 15, stage_name: 'Appointment Letter', status: 'Pending' },
+                { id: 15, stage_name: 'Appointed/Selected', status: 'Pending' },
                 { id: 16, stage_name: 'Acceptance by Candidate', status: 'Pending' },
                 { id: 17, stage_name: 'Deployment to Department', status: 'Pending' },
                 { id: 18, stage_name: 'Induction / Orientation', status: 'Pending' },
@@ -3445,9 +3679,10 @@
             const caseItem = DataStore.disciplinary.find(d => d.id === id);
             if (!caseItem) { showToast('error', 'Case not found'); return; }
             const stageNames = [
-                'Complaint Reported', 'Case Registration', 'Preliminary Investigation',
-                'Show Cause Letter Issued', 'Employee Response', 'Disciplinary Committee Review',
-                'Hearing', 'Decision Made', 'Appeal', 'Case Closed'
+                'Verbal Warning', 'Written Warning', 'Show Cause Letter Issuance',
+                'Response', 'Interdiction / Suspension', 'Investigations',
+                'CHRAC Decision / Recommendation', "Board's Decision", 'Appeals',
+                'Hearing (In Person or Written Submission)', 'Decision'
             ];
             const statuses = ['Pending', 'In Progress', 'Approved', 'Completed'];
             const stages = stageNames.map((name, idx) => ({
@@ -3507,16 +3742,17 @@
                 return;
             }
             const stages = [
-                { id: 1, stage_name: 'Complaint Reported', status: 'Completed' },
-                { id: 2, stage_name: 'Case Registration', status: 'In Progress' },
-                { id: 3, stage_name: 'Preliminary Investigation', status: 'Pending' },
-                { id: 4, stage_name: 'Show Cause Letter Issued', status: 'Pending' },
-                { id: 5, stage_name: 'Employee Response', status: 'Pending' },
-                { id: 6, stage_name: 'Disciplinary Committee Review', status: 'Pending' },
-                { id: 7, stage_name: 'Hearing', status: 'Pending' },
-                { id: 8, stage_name: 'Decision Made', status: 'Pending' },
-                { id: 9, stage_name: 'Appeal', status: 'Pending' },
-                { id: 10, stage_name: 'Case Closed', status: 'Pending' }
+                { id: 1, stage_name: 'Verbal Warning', status: 'Completed' },
+                { id: 2, stage_name: 'Written Warning', status: 'In Progress' },
+                { id: 3, stage_name: 'Show Cause Letter Issuance', status: 'Pending' },
+                { id: 4, stage_name: 'Response', status: 'Pending' },
+                { id: 5, stage_name: 'Interdiction / Suspension', status: 'Pending' },
+                { id: 6, stage_name: 'Investigations', status: 'Pending' },
+                { id: 7, stage_name: 'CHRAC Decision / Recommendation', status: 'Pending' },
+                { id: 8, stage_name: "Board's Decision", status: 'Pending' },
+                { id: 9, stage_name: 'Appeals', status: 'Pending' },
+                { id: 10, stage_name: 'Hearing (In Person or Written Submission)', status: 'Pending' },
+                { id: 11, stage_name: 'Decision', status: 'Pending' }
             ];
             const stage = stages.find(s => s.id === stageId);
             if (stage) {
@@ -3867,15 +4103,17 @@
             const formData = new FormData(form);
             const title = formData.get('recruitmentTitle').trim();
             const department = formData.get('recruitmentDepartment');
+            const financialYear = formData.get('recruitmentFinancialYear').trim();
             const deadline = formData.get('recruitmentDeadline');
             const status = formData.get('recruitmentStatus');
-            if (!title || !department) { showToast('error', 'Please fill in all fields.'); return; }
+            if (!title || !department || !/^[0-9]{4}\/[0-9]{4}$/.test(financialYear)) { showToast('error', 'Enter a valid financial year in YYYY/YYYY format.'); return; }
             const ref = `REC/${new Date().getFullYear()}/${String(DataStore.recruitments.length + 1).padStart(4, '0')}`;
             DataStore.recruitments.push({
                 id: DataStore.nextId.recruitment++,
                 ref,
                 title,
                 department,
+                financial_year: financialYear,
                 deadline: deadline || '',
                 status
             });
@@ -4108,16 +4346,15 @@
 
         async function handleLogin(e) {
             e.preventDefault();
-            const email = document.getElementById('loginEmail').value.trim();
+            const identifier = document.getElementById('loginEmail').value.trim();
             const password = document.getElementById('loginPassword').value.trim();
-            const role = document.getElementById('loginRole').value;
 
-            if (!email || !password) { showToast('error', 'Please enter email and password.'); return; }
+            if (!identifier || !password) { showToast('error', 'Please enter email or username and password.'); return; }
 
             try {
                 const result = await apiFetch('/auth/login', {
                     method: 'POST',
-                    body: JSON.stringify({ email, password, role })
+                    body: JSON.stringify({ identifier, password })
                 });
                 authToken = result.access_token;
                 currentUser = result.user;
@@ -4125,17 +4362,15 @@
                 await loadAllData();
                 enterApp();
             } catch (err) {
-                console.warn('Backend not available, using offline mode:', err.message);
-                currentUserRole = role;
-                currentUser = { name: email.split('@')[0], email, role };
-                loadAllData();
-                enterApp();
+                const errorBox = document.getElementById('loginError');
+                if (errorBox) { errorBox.textContent = 'Incorrect email/username or password. Please try again.'; errorBox.style.display = 'block'; }
+                showToast('error', 'Login failed. Check your email or username and password.');
             }
         }
 
         async function loadAllData() {
             try {
-                const [files, corr, minutes, docs, movements, users, recruitments, disciplinary, depts, audit] =
+                const [files, corr, minutes, docs, movements, users, recruitments, disciplinary, depts, audit, notifications] =
                 await Promise.all([
                     apiFetch('/files').catch(() => []),
                     apiFetch('/correspondence').catch(() => []),
@@ -4146,7 +4381,8 @@
                     apiFetch('/recruitments').catch(() => []),
                     apiFetch('/disciplinary').catch(() => []),
                     apiFetch('/departments').catch(() => []),
-                    apiFetch('/audit').catch(() => [])
+                    apiFetch('/audit').catch(() => []),
+                    apiFetch('/notifications').catch(() => [])
                 ]);
                 DataStore.files = files;
                 DataStore.correspondence = corr;
@@ -4158,6 +4394,7 @@
                 DataStore.disciplinary = disciplinary;
                 DataStore.departments = depts;
                 DataStore.audit = audit;
+                DataStore.notifications = notifications;
             } catch (e) {
                 console.warn('Error loading data:', e);
                 Object.keys(DataStore).filter(key => Array.isArray(DataStore[key])).forEach(key => { DataStore[key] = []; });
@@ -4177,15 +4414,15 @@
             DataStore.users = [
                 { id: 1, name: 'Jane Wanjiku', email: 'jane@county.go.ke', role: 'Registry Officer',
                 department: 'Registry', active: true },
-                { id: 2, name: 'Peter Kamau', email: 'peter@county.go.ke', role: 'Department Officer',
+                { id: 2, name: 'Peter Kamau', email: 'peter@county.go.ke', role: 'HR',
                     department: 'Finance', active: true },
-                { id: 3, name: 'Mary Akinyi', email: 'mary@county.go.ke', role: 'Administrator',
+                { id: 3, name: 'Mary Akinyi', email: 'mary@county.go.ke', role: 'Super Admin',
                     department: 'Administration', active: true },
-                { id: 4, name: 'John Mwangi', email: 'john@county.go.ke', role: 'Board Secretary',
+                { id: 4, name: 'John Mwangi', email: 'john@county.go.ke', role: 'Secretary',
                     department: 'Board Services', active: true },
-                { id: 5, name: 'Grace Njeri', email: 'grace@county.go.ke', role: 'Department Officer',
+                { id: 5, name: 'Grace Njeri', email: 'grace@county.go.ke', role: 'HR',
                     department: 'Health', active: true },
-                { id: 6, name: 'David Ochieng', email: 'david@county.go.ke', role: 'Department Officer',
+                { id: 6, name: 'David Ochieng', email: 'david@county.go.ke', role: 'HR',
                     department: 'Education', active: true }
             ];
             DataStore.files = [
@@ -4294,11 +4531,15 @@
             document.getElementById('app').style.display = 'block';
             document.getElementById('landingPage').style.display = 'none';
             document.getElementById('userNameDisplay').textContent = currentUser?.name || 'Admin';
+            currentUserRole = roleAliases[String(currentUser?.role || '').toLowerCase()] || String(currentUser?.role || '').toLowerCase();
             document.getElementById('userRoleDisplay').textContent = roleLabels[currentUserRole] || 'User';
             document.getElementById('userAvatar').textContent = (currentUser?.name || 'A').charAt(0).toUpperCase();
             buildSidebar(currentUserRole);
             const allowed = rolePermissions[currentUserRole] || [];
-            navigateTo(allowed.includes('dashboard') ? 'dashboard' : (allowed[0] || 'dashboard'));
+            const savedPage = localStorage.getItem('cpsbLastPage');
+            const page = savedPage && allowed.includes(savedPage) ? savedPage : (allowed.includes('dashboard') ? 'dashboard' : (allowed[0] || 'dashboard'));
+            localStorage.removeItem('cpsbLastPage');
+            navigateTo(page);
             renderAll();
             showToast('success', `Welcome, ${roleLabels[currentUserRole] || 'User'}!`);
         }

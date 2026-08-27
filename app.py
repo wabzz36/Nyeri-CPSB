@@ -3,9 +3,8 @@ import json
 import os
 import sqlite3
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 from flask import Flask, jsonify, request, send_from_directory
 from werkzeug.exceptions import RequestEntityTooLarge
@@ -22,7 +21,6 @@ DATABASE.parent.mkdir(exist_ok=True)
 app = Flask(__name__, static_folder="static", static_url_path="")
 app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
 app.config["MAX_CONTENT_LENGTH"] = 100 * 1024 * 1024
-TIMEZONE = ZoneInfo("Africa/Nairobi")
 
 MODULES = {
     "files": "file",
@@ -36,9 +34,27 @@ MODULES = {
     "departments": "department",
 }
 
+ROLE_PERMISSIONS = {
+    "superadmin": set(MODULES) | {"audit", "settings", "reports"},
+    "administrator": set(MODULES) | {"audit", "settings", "reports"},
+    "registry": {"files", "correspondence", "movements", "minutes", "documents", "reports"},
+    "registry officer": {"files", "correspondence", "movements", "minutes", "documents", "reports"},
+    "hr": {"files", "correspondence", "movements", "documents", "recruitments", "disciplinary", "departments", "reports"},
+    "head": {"files", "correspondence", "movements", "documents", "recruitments", "disciplinary", "departments", "reports"},
+    "department officer": {"files", "correspondence", "movements", "documents", "recruitments", "disciplinary", "departments", "reports"},
+    "secretary": {"files", "correspondence", "movements", "minutes", "documents", "reports"},
+    "board secretary": {"files", "correspondence", "movements", "minutes", "documents", "reports"},
+}
 
-def module_label(table):
-    return "correspondence" if table == "correspondence" else table[:-1]
+ROLE_ALIASES = {
+    "administrator": "superadmin",
+    "registry officer": "registry",
+    "head": "hr",
+    "department officer": "hr",
+    "board secretary": "secretary",
+}
+
+ACTIVE_SESSIONS = {}
 
 
 @app.errorhandler(RequestEntityTooLarge)
@@ -53,7 +69,7 @@ def db():
 
 
 def now():
-    return datetime.now(TIMEZONE).replace(microsecond=0).isoformat()
+    return datetime.now(timezone.utc).isoformat()
 
 
 def setup_database():
@@ -82,10 +98,49 @@ def record_to_dict(record):
     item = json.loads(record["data"])
     item.update({"id": record["id"], "created_at": record["created_at"], "updated_at": record["updated_at"]})
     item.pop("password_hash", None)
-    if "deleted_record" in item:
-        item.pop("deleted_record", None)
-        item["recoverable"] = bool(item.get("record_table")) and item.get("record_table") != "users" and not item.get("recovered_at")
     return item
+
+
+def current_user():
+    token = request.headers.get("Authorization", "").removeprefix("Bearer ").strip()
+    user = ACTIVE_SESSIONS.get(token)
+    return user, token
+
+
+def normalize_role(role):
+    value = str(role or "").strip().lower()
+    return ROLE_ALIASES.get(value, value)
+
+
+def permission_for(table):
+    return table if table != "movements" else "movements"
+
+
+def require_access(table, write=False):
+    user, _ = current_user()
+    if not user:
+        return None, (jsonify({"error": "Authentication required"}), 401)
+    if table in {"users", "audit"} and not write:
+        return user, None
+    role = normalize_role(user.get("role"))
+    allowed = ROLE_PERMISSIONS.get(role, set())
+    if permission_for(table) not in allowed:
+        return None, (jsonify({"error": "You do not have permission to access this module"}), 403)
+    if write and table == "users" and role != "superadmin":
+        return None, (jsonify({"error": "Only a system administrator can manage users"}), 403)
+    return user, None
+
+
+def user_by_identifier(identifier, connection):
+    value = str(identifier or "").strip().lower()
+    if not value:
+        return None
+    for record in connection.execute("SELECT * FROM users").fetchall():
+        user = json.loads(record["data"])
+        if value in {str(record["id"]), user.get("email", "").lower(), user.get("username", "").lower(), user.get("name", "").lower()}:
+            user["id"] = record["id"]
+            return user
+    return None
 
 
 def save(connection, table, data, record_id=None):
@@ -100,11 +155,8 @@ def save(connection, table, data, record_id=None):
     return record_to_dict(row)
 
 
-def audit(connection, action, target, category, details=None):
-    event = {"user_name": request.headers.get("X-User", "System Administrator"), "action": action, "target": target, "type": category, "timestamp": now()}
-    if details:
-        event.update(details)
-    return save(connection, "audit", event)
+def audit(connection, action, target, category):
+    save(connection, "audit", {"user_name": request.headers.get("X-User", "System Administrator"), "action": action, "target": target, "type": category, "timestamp": now()})
 
 
 def payload():
@@ -123,8 +175,36 @@ def payload():
     return {key: value for key, value in data.items() if value not in (None, "")}
 
 
+def attach_saved_document(data, connection):
+    path = data.get("existing_document_path")
+    if not path:
+        return
+    for table in MODULES:
+        for record in connection.execute(f"SELECT * FROM {table}").fetchall():
+            saved = json.loads(record["data"])
+            if path in {saved.get("file_path"), saved.get("attachment_path")}:
+                data["file_path"] = path
+                data["attachment_path"] = path
+                data.setdefault("attachment_name", saved.get("attachment_name") or saved.get("name") or saved.get("title"))
+                return
+
+
+def movement_document(data, connection):
+    if data.get("attachment_path") or data.get("document_path"):
+        return data.get("attachment_path") or data.get("document_path"), data.get("attachment_name")
+    identifier = str(data.get("file_number", "")).strip()
+    for table in ("files", "documents", "minutes", "correspondence"):
+        for record in connection.execute(f"SELECT * FROM {table}").fetchall():
+            saved = json.loads(record["data"])
+            names = {str(saved.get(key, "")).strip() for key in ("number", "ref", "name", "title", "subject")}
+            path = saved.get("attachment_path") or saved.get("file_path")
+            if identifier in names and path:
+                return path, saved.get("attachment_name") or saved.get("name") or saved.get("title")
+    return None, None
+
+
 def reference(prefix, table):
-    return f"{prefix}/{datetime.now(TIMEZONE).year}/{len(rows(table)) + 1:04d}"
+    return f"{prefix}/{datetime.now().year}/{len(rows(table)) + 1:04d}"
 
 
 @app.get("/")
@@ -135,18 +215,57 @@ def index():
 @app.post("/api/auth/login")
 def login():
     credentials = request.get_json() or {}
-    email = credentials.get("email", "").lower()
+    identifier = str(credentials.get("identifier") or credentials.get("email") or credentials.get("username") or "").strip().lower()
     with db() as connection:
         records = connection.execute("SELECT * FROM users").fetchall()
     for record in records:
         user = json.loads(record["data"])
-        if user.get("email", "").lower() == email and check_password_hash(user.get("password_hash", ""), credentials.get("password", "")):
-            return jsonify({"access_token": uuid.uuid4().hex, "user": record_to_dict(record)})
+        identifiers = {user.get("email", "").lower(), user.get("username", "").lower()}
+        if identifier in identifiers and user.get("active", True) is not False and check_password_hash(user.get("password_hash", ""), credentials.get("password", "")):
+            safe_user = record_to_dict(record)
+            token = uuid.uuid4().hex
+            ACTIVE_SESSIONS[token] = safe_user
+            return jsonify({"access_token": token, "user": safe_user})
     return jsonify({"message": "Invalid email or password"}), 401
+
+
+@app.put("/api/auth/password")
+def change_password():
+    user, token = current_user()
+    if not user:
+        return jsonify({"error": "Authentication required"}), 401
+    values = request.get_json(silent=True) or {}
+    old_password = str(values.get("old_password") or "")
+    new_password = str(values.get("new_password") or "")
+    confirm_password = str(values.get("confirm_new_password") or "")
+    if not old_password or not new_password or not confirm_password:
+        return jsonify({"error": "All password fields are required"}), 400
+    if new_password != confirm_password:
+        return jsonify({"error": "New passwords do not match"}), 400
+    if len(new_password) < 6:
+        return jsonify({"error": "New password must be at least 6 characters"}), 400
+    if old_password == new_password:
+        return jsonify({"error": "New password must differ from the old password"}), 400
+
+    with db() as connection:
+        record = connection.execute("SELECT * FROM users WHERE id=?", (user.get("id"),)).fetchone()
+        if not record:
+            return jsonify({"error": "User account not found"}), 404
+        existing = json.loads(record["data"])
+        if not check_password_hash(existing.get("password_hash", ""), old_password):
+            return jsonify({"error": "Old password is incorrect"}), 400
+        existing["password_hash"] = generate_password_hash(new_password)
+        updated = save(connection, "users", existing, record["id"])
+        audit(connection, "Changed account password", existing.get("email") or existing.get("name", ""), "user")
+        ACTIVE_SESSIONS[token] = updated
+    return jsonify({"message": "Password changed successfully", "user": updated})
 
 
 @app.route("/api/settings", methods=["GET", "PUT"])
 def settings():
+    user, error = require_access("settings", write=request.method == "PUT")
+    if error:
+        return error
     with db() as connection:
         record = connection.execute("SELECT * FROM settings WHERE id=1").fetchone()
         if request.method == "GET":
@@ -159,6 +278,9 @@ def settings():
 
 @app.route("/api/<table>", methods=["GET", "POST"])
 def collection(table):
+    user, error = require_access(table, write=request.method == "POST")
+    if error:
+        return error
     if table == "audit":
         return jsonify(rows("audit"))
     if table not in MODULES:
@@ -181,7 +303,10 @@ def collection(table):
         data.setdefault(key, value)
     if table == "users" and data.get("password"):
         data["password_hash"] = generate_password_hash(data.pop("password"))
+    if table == "users":
+        data.setdefault("username", data.get("email", "").split("@")[0])
     with db() as connection:
+        attach_saved_document(data, connection)
         item = save(connection, table, data)
         if table == "movements":
             file_number = data.get("file_number")
@@ -193,12 +318,46 @@ def collection(table):
                         record_data["status"] = data.get("status", "").lower()
                         record_data["last_movement"] = now()
                         save(connection, "files", record_data, record["id"])
-        audit(connection, f"Created {module_label(table)}", data.get("number") or data.get("ref") or data.get("name") or data.get("title") or data.get("code", ""), MODULES[table], {"record_table": table, "record_id": item["id"]})
+                recipient = user_by_identifier(data.get("to_user"), connection)
+                document_path, document_name = movement_document(data, connection)
+                notification = {
+                    "user_name": user.get("name", "System"),
+                    "action": "Document sent to you" if recipient else "Document movement recorded",
+                    "target": f"{data.get('file_number', 'Document')} was sent to {data.get('to_user', 'the next user')}.",
+                    "type": "movement",
+                    "timestamp": now(),
+                }
+                if recipient:
+                    notification["recipient_id"] = recipient["id"]
+                if document_path:
+                    notification["document_path"] = document_path
+                if document_name:
+                    notification["document_name"] = document_name
+                if data.get("attachment_path"):
+                    notification["action"] = "Document moved and uploaded"
+                save(connection, "audit", notification)
+        audit(connection, f"Created {table[:-1]}", data.get("number") or data.get("ref") or data.get("name") or data.get("title") or data.get("code", ""), MODULES[table])
     return jsonify(item), 201
+
+
+@app.get("/api/notifications")
+def notifications():
+    user, _ = current_user()
+    if not user:
+        return jsonify({"error": "Authentication required"}), 401
+    entries = [
+        entry for entry in rows("audit")
+        if entry.get("type") == "movement"
+        and str(entry.get("recipient_id")) == str(user.get("id"))
+    ]
+    return jsonify(entries)
 
 
 @app.route("/api/<table>/<int:record_id>", methods=["GET", "PUT", "PATCH", "DELETE"])
 def item(table, record_id):
+    user, error = require_access(table, write=request.method != "GET")
+    if error:
+        return error
     if table not in MODULES:
         return jsonify({"message": "Unknown module"}), 404
     with db() as connection:
@@ -210,50 +369,30 @@ def item(table, record_id):
         existing = json.loads(record["data"])
         if request.method == "DELETE":
             connection.execute(f"DELETE FROM {table} WHERE id=?", (record_id,))
-            deleted_record = dict(existing)
-            deleted_record.pop("password_hash", None)
-            audit(connection, f"Deleted {module_label(table)}", existing.get("number") or existing.get("ref") or existing.get("name") or existing.get("title", ""), MODULES[table], {"record_table": table, "deleted_record": deleted_record})
+            audit(connection, f"Deleted {table[:-1]}", existing.get("number") or existing.get("ref") or existing.get("name") or existing.get("title", ""), MODULES[table])
             return "", 204
         existing.update(payload())
         if table == "users" and existing.get("password"):
             existing["password_hash"] = generate_password_hash(existing.pop("password"))
         updated = save(connection, table, existing, record_id)
-        audit(connection, f"Updated {module_label(table)}", existing.get("number") or existing.get("ref") or existing.get("name") or existing.get("title", ""), MODULES[table], {"record_table": table, "record_id": record_id})
+        audit(connection, f"Updated {table[:-1]}", existing.get("number") or existing.get("ref") or existing.get("name") or existing.get("title", ""), MODULES[table])
     return jsonify(updated)
 
 
 @app.delete("/api/audit/<int:record_id>")
 def delete_audit_notification(record_id):
     """Remove an audit entry after it has been dismissed as a notification."""
+    user, _ = current_user()
+    if not user:
+        return jsonify({"error": "Authentication required"}), 401
     with db() as connection:
-        record = connection.execute("SELECT id FROM audit WHERE id=?", (record_id,)).fetchone()
+        record = connection.execute("SELECT * FROM audit WHERE id=?", (record_id,)).fetchone()
         if not record:
             return jsonify({"message": "Notification not found"}), 404
+        if str(json.loads(record["data"]).get("recipient_id")) != str(user.get("id")):
+            return jsonify({"error": "You can only remove your own notifications"}), 403
         connection.execute("DELETE FROM audit WHERE id=?", (record_id,))
     return "", 204
-
-
-@app.post("/api/audit/<int:record_id>/recover")
-def recover_deleted_record(record_id):
-    with db() as connection:
-        audit_record = connection.execute("SELECT * FROM audit WHERE id=?", (record_id,)).fetchone()
-        if not audit_record:
-            return jsonify({"message": "Audit entry not found"}), 404
-        event = json.loads(audit_record["data"])
-        table = event.get("record_table")
-        deleted_record = event.get("deleted_record")
-        if not table or table not in MODULES or not isinstance(deleted_record, dict):
-            return jsonify({"message": "This audit entry does not contain a recoverable record"}), 400
-        if table == "users":
-            return jsonify({"message": "Deleted user accounts must be recreated with a new password"}), 400
-        if event.get("recovered_at"):
-            return jsonify({"message": "This record has already been recovered"}), 409
-        restored = save(connection, table, deleted_record)
-        event["recovered_at"] = now()
-        event["recovered_record_id"] = restored["id"]
-        save(connection, "audit", event, record_id)
-        audit(connection, f"Recovered {module_label(table)}", restored.get("number") or restored.get("ref") or restored.get("name") or restored.get("title") or restored.get("code", ""), MODULES[table], {"record_table": table, "record_id": restored["id"]})
-    return jsonify(restored), 201
 
 
 @app.get("/uploads/<path:filename>")
@@ -263,7 +402,11 @@ def uploaded_file(filename):
 
 @app.post("/api/reports/generate")
 def report():
-    requested = (request.get_json() or {}).get("type", "combined")
+    user, error = require_access("reports")
+    if error:
+        return error
+    filters = request.get_json() or {}
+    requested = filters.get("type", "combined")
     tables = list(MODULES) if requested == "combined" else ["recruitments" if requested == "recruitment" else requested]
     workbook = Workbook()
     workbook.remove(workbook.active)
@@ -271,7 +414,7 @@ def report():
         if table not in MODULES:
             continue
         sheet = workbook.create_sheet(table.title())
-        data = rows(table)
+        data = filter_report_rows(rows(table), filters)
         keys = sorted({key for item in data for key in item if key not in {"password_hash"}})
         sheet.append(keys)
         for item in data:
@@ -281,6 +424,26 @@ def report():
     output.seek(0)
     from flask import send_file
     return send_file(output, as_attachment=True, download_name=f"cpsb_{requested}_report.xlsx", mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+
+
+def filter_report_rows(records, filters):
+    department = str(filters.get("department", "")).strip().lower()
+    status = str(filters.get("status", "")).strip().lower()
+    start = str(filters.get("start", "")).strip()
+    end = str(filters.get("end", "")).strip()
+    result = []
+    for record in records:
+        date_value = str(record.get("date") or record.get("uploaded") or record.get("created_at") or "")
+        if start and date_value < start:
+            continue
+        if end and date_value > end:
+            continue
+        if department and department not in str(record.get("department", "")).lower():
+            continue
+        if status and status != str(record.get("status", "")).lower():
+            continue
+        result.append(record)
+    return result
 
 
 setup_database()
